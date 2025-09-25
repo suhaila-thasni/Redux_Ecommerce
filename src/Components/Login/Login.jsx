@@ -24,14 +24,31 @@ export default function Login() {
     <div style={{ marginTop: "80px", backgroundColor: "white", height: "680px", textAlign: "center", paddingTop: "50px" }}>
       <h2>Login</h2>
       <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          placeholder="Enter username"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-          required
-        />
-        <button type="submit" style={{ marginLeft: "10px" }}>Login</button>
+        
+
+
+<input
+  type="text"
+  placeholder="Enter username"
+  value={username}
+  onChange={(e) => setUsername(e.target.value)}
+  required
+  style={{
+    width: "400px",      
+    padding: "10px",
+    borderRadius: "8px", 
+    border: "1px solid lightgrey",
+    outline: "none"
+  }}
+/>
+
+
+
+        <button type="submit" style={{ marginLeft: "10px"  ,padding: "10px",     
+        width:"100px",
+    borderRadius: "8px", 
+    border: "1px solid lightgrey",
+    outline: "none"}}>Login</button>
       </form>
     </div>
   );
