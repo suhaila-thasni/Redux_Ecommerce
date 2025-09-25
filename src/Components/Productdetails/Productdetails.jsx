@@ -1,15 +1,11 @@
 
 
 
-
-
-
-
 import React, { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 
-import { addToCart } from "../../slices/cartSlices";
+import { addToCart } from "../../redux/cartSlices";
 
 export default function Productdetails() {
   const { ProductId } = useParams();
@@ -60,6 +56,8 @@ export default function Productdetails() {
     </div>
   );
 }
+
+
 
 
 
