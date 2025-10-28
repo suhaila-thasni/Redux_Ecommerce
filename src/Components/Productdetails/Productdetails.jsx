@@ -1,50 +1,68 @@
 
 
 
-import React, { useState, useEffect } from "react";
-import { useParams, useNavigate } from "react-router-dom";
-import { useDispatch } from "react-redux";
 
+
+import React, { useEffect } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../../redux/cartSlices";
+import { fetchProductById } from "../../redux/productDetailsSlice";
 
 export default function Productdetails() {
   const { ProductId } = useParams();
-  const [product, setProduct] = useState(null);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  
+
+  const { product, loading, error } = useSelector((state) => state.productDetails);
 
   useEffect(() => {
     if (ProductId) {
-      fetch("https://fakestoreapi.com/products/" + ProductId)
-        .then((res) => res.json())
-        .then((data) => setProduct(data))
-        .catch((err) => console.log(err));
+      dispatch(fetchProductById(ProductId));
     }
-  }, [ProductId]);
-
-  if (!product) {
-    return <h3 style={{ marginTop: "80px" }}>Loading product...</h3>;
-  }
+  }, [ProductId, dispatch]);
 
   const handleAddToCart = () => {
     dispatch(addToCart(product));
     navigate("/cart");
   };
 
+  if (loading) {
+    return <h3 style={{ marginTop: "80px" }}>Loading product...</h3>;
+  }
+
+  if (error) {
+    return <h3 style={{ marginTop: "80px", color: "red" }}>Error: {error}</h3>;
+  }
+
+  if (!product) {
+    return null;
+  }
+
   return (
     <div style={{ marginTop: "80px", backgroundColor: "white" }} className="container my-8">
       <div className="card p-4 shadow-sm">
         <div className="row g-4 align-items-center">
           <div className="col-md-5 text-center">
-            <img src={product.image} alt={product.title} className="img-fluid" style={{ maxHeight: "350px", objectFit: "contain" }} />
+            <img
+              src={product.image}
+              alt={product.title}
+              className="img-fluid"
+              style={{ maxHeight: "350px", objectFit: "contain" }}
+            />
           </div>
           <div className="col-md-7 d-flex flex-column">
             <h2 className="card-title">{product.title}</h2>
-            <h4 className="mb-2"><strong>Price:</strong> ${product.price}</h4>
-            <h5 className="mb-3"><strong>Rating:</strong> {product.rating?.rate} ⭐ ({product.rating?.count})</h5>
+            <h4 className="mb-2">
+              <strong>Price:</strong> ${product.price}
+            </h4>
+            <h5 className="mb-3">
+              <strong>Rating:</strong> {product.rating?.rate} ⭐ ({product.rating?.count})
+            </h5>
             <div className="mb-3">
-              <h6><strong>Category:</strong> {product.category}</h6>
+              <h6>
+                <strong>Category:</strong> {product.category}
+              </h6>
               <p>{product.description}</p>
             </div>
             <button onClick={handleAddToCart} className="btn btn-primary mt-auto w-50">
@@ -56,9 +74,4 @@ export default function Productdetails() {
     </div>
   );
 }
-
-
-
-
-
 
